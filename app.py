@@ -6,19 +6,15 @@ import numpy as np
 import json
 
 app = Flask(__name__)
-MODEL_CACHE = {}
 
 def get_model_and_tokenizer(model_name):
     """Loads a model and tokenizer from Hugging Face, with caching."""
-    if model_name in MODEL_CACHE:
-        return MODEL_CACHE[model_name]
     try:
         tokenizer = AutoTokenizer.from_pretrained(model_name)
         model = AutoModelForCausalLM.from_pretrained(model_name)
         if tokenizer.pad_token is None:
             tokenizer.pad_token = tokenizer.eos_token
             model.config.pad_token_id = model.config.eos_token_id
-        MODEL_CACHE[model_name] = (model, tokenizer)
         return model, tokenizer
     except Exception as e:
         print(f"Error loading model {model_name}: {e}")
