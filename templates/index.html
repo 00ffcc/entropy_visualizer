@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Token Metrics Visualizer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Token Metrics Visualizer</h1>
+        <div class="form-container">
+            <input type="text" id="modelName" value="Qwen/Qwen2-0.5B" placeholder="Enter Hugging Face model name...">
+            
+            <label for="messages">Input (as JSON message array):</label>
+            <textarea id="messages" placeholder='[{"role": "user", "content": "Hello, how are you?"}]'></textarea>
+            
+            <div class="controls-container">
+                <div class="switch-container">
+                    <label for="generateSwitch">Generation Mode</label>
+                    <label class="switch">
+                        <input type="checkbox" id="generateSwitch">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div id="generation-params" class="hidden">
+                <h4>Generation Parameters</h4>
+                <div class="param-container">
+                    <label for="maxNewTokens">Max New Tokens:</label>
+                    <input type="number" id="maxNewTokens" value="50" min="1">
+                </div>
+                <div class="param-container">
+                    <label for="temperature">Temperature:</label>
+                    <input type="number" id="temperature" value="0.7" step="0.1" min="0.1">
+                </div>
+                <div class="param-container">
+                    <label for="genTopK">Top-K (Generation):</label>
+                    <input type="number" id="genTopK" value="50" min="1">
+                </div>
+            </div>
+
+            <button id="analyzeBtn">Analyze</button>
+        </div>
+        <div id="loading" class="hidden">Loading model and calculating...</div>
+        
+        <div id="result-container">
+            <div id="result-entropy-container" class="hidden">
+                <h3>Entropy</h3>
+                <div id="result-entropy" class="result-display"></div>
+            </div>
+            <div id="result-emd-container" class="hidden">
+                <h3>EMD</h3>
+                <div id="result-emd" class="result-display"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Top-K visualization -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="modalTitle">Probability Distribution for Token: ""</h2>
+            <div class="modal-body">
+                <div class="top-k-list">
+                    <h3>Top-K List</h3>
+                    <ul id="topKList"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
